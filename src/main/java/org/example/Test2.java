@@ -1,0 +1,21 @@
+package org.example;
+
+public class Test2 {
+    {                                    // (1) Instance initializer block.
+        nsf1 = 10;                        // (2) OK. Assignment to nsf1 allowed.
+        nsf1 = sf1;                       // (3) OK. Static field access in nonstatic context.
+        // int a = 2 * nsf1;              // (4) Not OK. Read operation before declaration.
+        var b = nsf1 = 20;                // (5) OK. Assignment to nsf1 allowed.
+        int c = this.nsf1;                // (6) OK. Not accessed by simple name.
+    }
+
+    int nsf1 = nsf2 = 30;                // (7) Nonstatic field. Assignment to nsf2 allowed.
+    int nsf2;                            // (8) Nonstatic field.
+    static int sf1 = 5;                  // (9) Static field.
+
+    {                                    // (10) Instance initializer block.
+        int d = 2 * nsf1;                 // (11) OK. Read operation after declaration.
+        var e = nsf1 = 50;                // (12) OK. Assignment to nsf1 allowed.
+    }
+
+}
